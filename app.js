@@ -68,17 +68,35 @@ async function initMediaPipe() {
       "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
     );
 
-    updateLoadingStatus("Loading Hand Landmarker model from local server...");
-    handLandmarker = await HandLandmarker.createFromOptions(vision, {
-      baseOptions: {
-        modelAssetPath: "hand_landmarker.task",
-        delegate: "GPU"
-      },
-      runningMode: "VIDEO",
-      numHands: 2,
-      minHandDetectionConfidence: 0.7,
-      minHandPresenceConfidence: 0.5
-    });
+    updateLoadingStatus("Loading Hand Landmarker model...");
+    try {
+      // Try local path first
+      handLandmarker = await HandLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: "hand_landmarker.task",
+          delegate: "GPU"
+        },
+        runningMode: "VIDEO",
+        numHands: 2,
+        minHandDetectionConfidence: 0.7,
+        minHandPresenceConfidence: 0.5
+      });
+    } catch (localErr) {
+      console.warn("Failed to load local model, falling back to Google CDN...", localErr);
+      updateLoadingStatus("Local model not found. Fetching from Google CDN...");
+      
+      // Fallback to Google CDN
+      handLandmarker = await HandLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+          delegate: "GPU"
+        },
+        runningMode: "VIDEO",
+        numHands: 2,
+        minHandDetectionConfidence: 0.7,
+        minHandPresenceConfidence: 0.5
+      });
+    }
 
     updateLoadingStatus("MediaPipe initialized successfully.");
     
