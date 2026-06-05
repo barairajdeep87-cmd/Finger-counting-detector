@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Finger Counting Detector</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="A premium, real-time hand motion and finger counting detector running completely in the browser using MediaPipe Tasks Vision and webcam capture.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="pulse-dot"></div>
+        <h1>AURA <span>DETECT</span></h1>
+      </div>
+      <div class="status-badge" id="model-status">
+        <span class="indicator red"></span>
+        <span class="status-text">WASM Loading...</span>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="app-body">
+      <!-- Camera Feed Section -->
+      <section class="camera-card card">
+        <div class="card-header">
+          <div class="card-icon">🎥</div>
+          <h2>Live Stream</h2>
+          <div class="fps-badge" id="fps-display">FPS: 0</div>
+        </div>
+        <div class="video-container">
+          <!-- Hidden video element, canvas is used for rendering -->
+          <video id="webcam" autoplay playsinline></video>
+          <canvas id="output-canvas"></canvas>
+          
+          <!-- Loading Overlay -->
+          <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <p class="loading-title">Initializing Neural Network</p>
+            <p class="loading-subtitle" id="loading-details">Downloading MediaPipe Hand Landmarker model...</p>
+          </div>
+
+          <!-- Error Overlay -->
+          <div class="error-overlay hidden" id="error-overlay">
+            <div class="error-icon">⚠️</div>
+            <p class="error-title">Camera Access Denied</p>
+            <p class="error-subtitle" id="error-details">Please allow camera permissions and refresh the page.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Stats Section -->
+      <section class="dashboard-card card">
+        <div class="card-header">
+          <div class="card-icon">📊</div>
+          <h2>Analytics</h2>
+        </div>
+        
+        <!-- Big Counter Display -->
+        <div class="counter-display">
+          <span class="counter-label">TOTAL FINGERS</span>
+          <h3 id="finger-count-number">0</h3>
+        </div>
+
+        <!-- Hand Breakdown Panel -->
+        <div class="hand-breakdown">
+          <div class="hand-row left-hand inactive" id="hand-left">
+            <div class="hand-info">
+              <span class="hand-dot"></span>
+              <span class="hand-name">Left Hand</span>
+            </div>
+            <span class="hand-count" id="count-left">-</span>
+          </div>
+          <div class="hand-row right-hand inactive" id="hand-right">
+            <div class="hand-info">
+              <span class="hand-dot"></span>
+              <span class="hand-name">Right Hand</span>
+            </div>
+            <span class="hand-count" id="count-right">-</span>
+          </div>
+        </div>
+
+        <!-- Quick Instructions / Feedbacks -->
+        <div class="instruction-box">
+          <div class="instruction-header">SYSTEM FEEDBACK</div>
+          <p class="instruction-text" id="system-feedback">Waiting for camera access...</p>
+        </div>
+
+        <!-- Controls / Settings -->
+        <div class="controls-box">
+          <h3>Controls</h3>
+          <div class="control-group">
+            <label class="switch-container">
+              <input type="checkbox" id="toggle-skeleton" checked>
+              <span class="slider"></span>
+              Draw Landmarks
+            </label>
+            <label class="switch-container">
+              <input type="checkbox" id="toggle-fps" checked>
+              <span class="slider"></span>
+              Show FPS
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Powered by MediaPipe Tasks Vision | Real-time Client-side Detection</p>
+      <div class="footer-links">
+        <a href="file:///c:/Users/RAJDEEP/OneDrive/Desktop/Detect%20number/detector.py" target="_blank" class="dev-link">Desktop Version</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Script Import -->
+  <script type="module" src="app.js?v=1.0.2"></script>
+</body>
+</html>
